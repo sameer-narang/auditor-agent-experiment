@@ -1,0 +1,14 @@
+FROM hf.co/fdtn-ai/Foundation-Sec-1.1-8B-Instruct-Q4_K_M-GGUF
+# Chat template ported from Cisco's chat_template.jinja (fdtn-ai/Foundation-Sec-1.1-8B-Instruct);
+# the official GGUF ships without one, so Ollama fell back to "{{ .Prompt }}".
+TEMPLATE """{{- range $i, $_ := .Messages }}{{- $last := eq (len (slice $.Messages $i)) 1 }}{{- if eq .Role "system" }}<|system|>
+{{ .Content }}
+{{ else if eq .Role "user" }}<|user|>
+{{ .Content }}
+{{ else if eq .Role "assistant" }}<|assistant|>
+{{ .Content }}<|end_of_text|>
+{{ end }}{{- if and $last (ne .Role "assistant") }}<|assistant|>
+{{ end }}{{- end }}"""
+PARAMETER stop "<|end_of_text|>"
+PARAMETER stop "<|user|>"
+PARAMETER stop "<|system|>"

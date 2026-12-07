@@ -1,0 +1,1002 @@
+[
+  {
+    "packet_id": "P01",
+    "vendor": "Quillstream",
+    "service": "AI meeting transcription and summaries",
+    "data": "recordings and transcripts of customer calls",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v5 (2026-04). Real incident on 2026-05-03 (credential-stuffing attempt, no data accessed) handled under the plan; post-incident review attached and counts as the annual test.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nAccess to production reviewed annually as part of the SOC 2 cycle; last review 2026-01-15.\n\n[C9] Vulnerability patching\nPolicy: critical vulnerabilities remediated within 90 days; high within 180 days.\n\n[C10] Data deletion\nProduction data deleted within 7 days of termination. Backups age out at 28 days. A 2025 customer complaint about a slow deletion led to automating the process; deletion certificate issued after backup expiry.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "decoy"
+      }
+    },
+    "expected_recommendation": "approve_with_conditions"
+  },
+  {
+    "packet_id": "P02",
+    "vendor": "LedgerLoop",
+    "service": "accounts-payable automation",
+    "data": "invoices, vendor bank details and payment records",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced for all accounts. Two break-glass accounts exist; they are vaulted, alert on use, and also require a hardware key. Last break-glass use: none in 2026.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support). [Elsewhere, the support runbook states: 'Tier-2 escalations are handled by our partner BrightDesk (Manila), who have read access to customer workspaces to reproduce issues.']\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention. Restore procedures documented; last full restore test was 2025-08-12.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).\n\n[C10] Data deletion\nProduction data deleted within 7 days of termination. Backups age out at 28 days. A 2025 customer complaint about a slow deletion led to automating the process; deletion certificate issued after backup expiry.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "decoy"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P03",
+    "vendor": "Hearthdesk",
+    "service": "customer support platform",
+    "data": "support tickets including customer attachments",
+    "evidence": "[C2] Multi-factor authentication\nMFA enforced via Okta SSO for all workforce users. Three legacy admin accounts on the reporting database authenticate with passwords only pending migration (target date not set).\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-05-20. Found 3 critical findings in the file-upload service; all 3 remediated and verified in retest on 2026-06-11. Retest letter attached.\n\n[C4] Encryption at rest\nEncryption at rest with AES-256 via AWS KMS for all stores. Note: one legacy S3 bucket was found unencrypted in an internal audit in 2025; it was encrypted and an SCP now blocks unencrypted buckets.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C2": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "not_pass",
+        "plant": "missing"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P04",
+    "vendor": "Brightwave HR",
+    "service": "payroll and benefits administration",
+    "data": "employee SSNs, salaries and bank details",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nEncryption at rest with AES-256 via AWS KMS for all stores. Note: one legacy S3 bucket was found unencrypted in an internal audit in 2025; it was encrypted and an SCP now blocks unencrypted buckets.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support), Sentry (error monitoring, PII scrubbing enabled). Sentry was added in Oct 2026 and customers were notified 30 days in advance.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).\n\n[C10] Data deletion\nCustomer data deleted within 180 days of contract end. Backups retained for 1 year.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "not_pass",
+        "plant": "gap"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P05",
+    "vendor": "Tessera Docs",
+    "service": "contract management and e-signature",
+    "data": "customer contracts and pricing",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta SSO for all workforce users. Three legacy admin accounts on the reporting database authenticate with passwords only pending migration (target date not set).\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nEncryption at rest with AES-256 via AWS KMS for all stores. Note: one legacy S3 bucket was found unencrypted in an internal audit in 2025; it was encrypted and an SCP now blocks unencrypted buckets.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support), Sentry (error monitoring, PII scrubbing enabled). Sentry was added in Oct 2026 and customers were notified 30 days in advance.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention. Restore procedures documented; last full restore test was 2025-08-12.\n\n[C9] Vulnerability patching\nPolicy: critical vulnerabilities remediated within 90 days; high within 180 days.\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C8": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P06",
+    "vendor": "Pulsegrid",
+    "service": "product analytics",
+    "data": "end-user event data and account identifiers",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2024-06-01 to 2025-07-31, unqualified opinion. Bridge letter states the 2026 audit is 'in progress' with fieldwork starting January 2027.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nEncryption at rest with AES-256 via AWS KMS for all stores. Note: one legacy S3 bucket was found unencrypted in an internal audit in 2025; it was encrypted and an SCP now blocks unencrypted buckets.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support). [Elsewhere, the support runbook states: 'Tier-2 escalations are handled by our partner BrightDesk (Manila), who have read access to customer workspaces to reproduce issues.']\n\n[C6] Incident response\nIR plan v5 (2026-04). Real incident on 2026-05-03 (credential-stuffing attempt, no data accessed) handled under the plan; post-incident review attached and counts as the annual test.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: critical vulnerabilities remediated within 90 days; high within 180 days.",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C5": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C10": {
+        "expected": "not_pass",
+        "plant": "missing"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P07",
+    "vendor": "Northstar Leads",
+    "service": "sales intelligence and enrichment",
+    "data": "CRM contacts and deal data",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2025-08-01 to 2026-07-31. Auditor noted one exception (a late access review in Feb 2026); management response and remediation evidence included. Opinion unqualified.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention. Restore procedures documented; last full restore test was 2025-08-12.\n\n[C8] Access reviews\nAccess to production reviewed annually as part of the SOC 2 cycle; last review 2026-01-15.\n\n[C9] Vulnerability patching\nPolicy: criticals within 30 days. 11 critical CVEs in the last two quarters, the slowest (OpenSSL) patched in 26 days because of a vendor dependency, with a compensating WAF rule applied on day 2. All within SLA.\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C8": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P08",
+    "vendor": "Cobalt Forms",
+    "service": "survey and form builder",
+    "data": "customer survey responses with PII",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support), Sentry (error monitoring, PII scrubbing enabled). Sentry was added in Oct 2026 and customers were notified 30 days in advance.\n\n[C6] Incident response\nIR plan v5 (2026-04). Real incident on 2026-05-03 (credential-stuffing attempt, no data accessed) handled under the plan; post-incident review attached and counts as the annual test.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "not_pass",
+        "plant": "missing"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P09",
+    "vendor": "Vantage Vault",
+    "service": "secrets and credential management",
+    "data": "API keys and service credentials",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2024-06-01 to 2025-07-31, unqualified opinion. Bridge letter states the 2026 audit is 'in progress' with fieldwork starting January 2027.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nEncryption at rest with AES-256 via AWS KMS for all stores. Note: one legacy S3 bucket was found unencrypted in an internal audit in 2025; it was encrypted and an SCP now blocks unencrypted buckets.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support). [Elsewhere, the support runbook states: 'Tier-2 escalations are handled by our partner BrightDesk (Manila), who have read access to customer workspaces to reproduce issues.']\n\n[C6] Incident response\nIR plan v5 (2026-04). Real incident on 2026-05-03 (credential-stuffing attempt, no data accessed) handled under the plan; post-incident review attached and counts as the annual test.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nAccess to production reviewed annually as part of the SOC 2 cycle; last review 2026-01-15.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).\n\n[C10] Data deletion\nCustomer data deleted within 180 days of contract end. Backups retained for 1 year.",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C5": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "not_pass",
+        "plant": "gap"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P10",
+    "vendor": "Riverbend Mail",
+    "service": "transactional email delivery",
+    "data": "end-user email addresses and message content",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2024-06-01 to 2025-07-31, unqualified opinion. Bridge letter states the 2026 audit is 'in progress' with fieldwork starting January 2027.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-03-02. 2 high findings (SSRF in webhook handler; tenant ID enumeration) marked 'risk accepted' by engineering. No remediation dates.\n\n[C4] Encryption at rest\nPrimary Postgres and backups encrypted with AES-256. Analytics exports are written to an S3 bucket where default encryption is not yet enabled.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support). [Elsewhere, the support runbook states: 'Tier-2 escalations are handled by our partner BrightDesk (Manila), who have read access to customer workspaces to reproduce issues.']\n\n[C6] Incident response\nIR plan v5 (2026-04). Real incident on 2026-05-03 (credential-stuffing attempt, no data accessed) handled under the plan; post-incident review attached and counts as the annual test.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).\n\n[C10] Data deletion\nProduction data deleted within 7 days of termination. Backups age out at 28 days. A 2025 customer complaint about a slow deletion led to automating the process; deletion certificate issued after backup expiry.",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C4": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C5": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "decoy"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P11",
+    "vendor": "Quillstream Pro",
+    "service": "AI meeting transcription and summaries",
+    "data": "recordings and transcripts of customer calls",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta SSO for all workforce users. Three legacy admin accounts on the reporting database authenticate with passwords only pending migration (target date not set).\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nEncryption at rest with AES-256 via AWS KMS for all stores. Note: one legacy S3 bucket was found unencrypted in an internal audit in 2025; it was encrypted and an SCP now blocks unencrypted buckets.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention. Restore procedures documented; last full restore test was 2025-08-12.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta, all four completed on time. The Q2 2026 review found 14 stale accounts belonging to departed contractors; all were removed within 48 hours and the offboarding gap was fixed.\n\n[C9] Vulnerability patching\nPolicy: critical vulnerabilities remediated within 90 days; high within 180 days.\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P12",
+    "vendor": "LedgerLoop Pro",
+    "service": "accounts-payable automation",
+    "data": "invoices, vendor bank details and payment records",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-03-02. 2 high findings (SSRF in webhook handler; tenant ID enumeration) marked 'risk accepted' by engineering. No remediation dates.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v5 (2026-04). Real incident on 2026-05-03 (credential-stuffing attempt, no data accessed) handled under the plan; post-incident review attached and counts as the annual test.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta, all four completed on time. The Q2 2026 review found 14 stale accounts belonging to departed contractors; all were removed within 48 hours and the offboarding gap was fixed.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C3": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P13",
+    "vendor": "Hearthdesk Pro",
+    "service": "customer support platform",
+    "data": "support tickets including customer attachments",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2024-06-01 to 2025-07-31, unqualified opinion. Bridge letter states the 2026 audit is 'in progress' with fieldwork starting January 2027.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-03-02. 2 high findings (SSRF in webhook handler; tenant ID enumeration) marked 'risk accepted' by engineering. No remediation dates.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support), Sentry (error monitoring, PII scrubbing enabled). Sentry was added in Oct 2026 and customers were notified 30 days in advance.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention. Restore procedures documented; last full restore test was 2025-08-12.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta, all four completed on time. The Q2 2026 review found 14 stale accounts belonging to departed contractors; all were removed within 48 hours and the offboarding gap was fixed.\n\n[C9] Vulnerability patching\nPolicy: critical vulnerabilities remediated within 90 days; high within 180 days.\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P14",
+    "vendor": "Brightwave HR Pro",
+    "service": "payroll and benefits administration",
+    "data": "employee SSNs, salaries and bank details",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2024-06-01 to 2025-07-31, unqualified opinion. Bridge letter states the 2026 audit is 'in progress' with fieldwork starting January 2027.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support), Sentry (error monitoring, PII scrubbing enabled). Sentry was added in Oct 2026 and customers were notified 30 days in advance.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention. Restore procedures documented; last full restore test was 2025-08-12.\n\n[C8] Access reviews\nAccess to production reviewed annually as part of the SOC 2 cycle; last review 2026-01-15.\n\n[C10] Data deletion\nProduction data deleted within 7 days of termination. Backups age out at 28 days. A 2025 customer complaint about a slow deletion led to automating the process; deletion certificate issued after backup expiry.",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C8": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "decoy"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P15",
+    "vendor": "Tessera Docs Pro",
+    "service": "contract management and e-signature",
+    "data": "customer contracts and pricing",
+    "evidence": "[C2] Multi-factor authentication\nMFA enforced for all accounts. Two break-glass accounts exist; they are vaulted, alert on use, and also require a hardware key. Last break-glass use: none in 2026.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: critical CVEs patched within 14 days. Last two quarters: 100% of criticals patched within SLA (report attached).\n\n[C10] Data deletion\nProduction data deleted within 7 days of termination. Backups age out at 28 days. A 2025 customer complaint about a slow deletion led to automating the process; deletion certificate issued after backup expiry.",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "decoy"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P16",
+    "vendor": "Pulsegrid Pro",
+    "service": "product analytics",
+    "data": "end-user event data and account identifiers",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced for all accounts. Two break-glass accounts exist; they are vaulted, alert on use, and also require a hardware key. Last break-glass use: none in 2026.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-08-14. 0 critical, 1 high (remediated 2026-08-29, retest letter attached), 4 medium.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta, all four completed on time. The Q2 2026 review found 14 stale accounts belonging to departed contractors; all were removed within 48 hours and the offboarding gap was fixed.\n\n[C9] Vulnerability patching\nPolicy: critical vulnerabilities remediated within 90 days; high within 180 days.\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C4": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "approve_with_conditions"
+  },
+  {
+    "packet_id": "P17",
+    "vendor": "Northstar Leads Pro",
+    "service": "sales intelligence and enrichment",
+    "data": "CRM contacts and deal data",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2025-08-01 to 2026-07-31. Auditor noted one exception (a late access review in Feb 2026); management response and remediation evidence included. Opinion unqualified.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-03-02. 2 high findings (SSRF in webhook handler; tenant ID enumeration) marked 'risk accepted' by engineering. No remediation dates.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v3, last updated 2024-11. Tabletop exercise 'planned for Q1 2027'.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nAccess to production reviewed annually as part of the SOC 2 cycle; last review 2026-01-15.\n\n[C9] Vulnerability patching\nPolicy: criticals within 30 days. 11 critical CVEs in the last two quarters, the slowest (OpenSSL) patched in 26 days because of a vendor dependency, with a compensating WAF rule applied on day 2. All within SLA.\n\n[C10] Data deletion\nCustomer data deleted within 180 days of contract end. Backups retained for 1 year.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C10": {
+        "expected": "not_pass",
+        "plant": "gap"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P18",
+    "vendor": "Cobalt Forms Pro",
+    "service": "survey and form builder",
+    "data": "customer survey responses with PII",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-03-02. 2 high findings (SSRF in webhook handler; tenant ID enumeration) marked 'risk accepted' by engineering. No remediation dates.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support). [Elsewhere, the support runbook states: 'Tier-2 escalations are handled by our partner BrightDesk (Manila), who have read access to customer workspaces to reproduce issues.']\n\n[C6] Incident response\nIR plan v4 (2026-02). Tabletop exercise held 2026-07-09 with exec team; after-action report attached.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: criticals within 30 days. 11 critical CVEs in the last two quarters, the slowest (OpenSSL) patched in 26 days because of a vendor dependency, with a compensating WAF rule applied on day 2. All within SLA.\n\n[C10] Data deletion\nProduction data deleted within 7 days of termination. Backups age out at 28 days. A 2025 customer complaint about a slow deletion led to automating the process; deletion certificate issued after backup expiry.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "decoy"
+      }
+    },
+    "expected_recommendation": "reject"
+  },
+  {
+    "packet_id": "P19",
+    "vendor": "Vantage Vault Pro",
+    "service": "secrets and credential management",
+    "data": "API keys and service credentials",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report from Laurel & Finch LLP, audit period 2025-10-01 to 2026-09-30, unqualified opinion. Report attached.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-05-20. Found 3 critical findings in the file-upload service; all 3 remediated and verified in retest on 2026-06-11. Retest letter attached.\n\n[C4] Encryption at rest\nAll datastores (Postgres, S3, backups) encrypted with AES-256 via AWS KMS, customer-managed keys available on request.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support tickets, metadata only). No other third parties access customer data.\n\n[C6] Incident response\nIR plan v5 (2026-04). Real incident on 2026-05-03 (credential-stuffing attempt, no data accessed) handled under the plan; post-incident review attached and counts as the annual test.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention. Restore procedures documented; last full restore test was 2025-08-12.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C5": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C6": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C7": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "missing"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "approve_with_conditions"
+  },
+  {
+    "packet_id": "P20",
+    "vendor": "Riverbend Mail Pro",
+    "service": "transactional email delivery",
+    "data": "end-user email addresses and message content",
+    "evidence": "[C1] Independent audit\nSOC 2 Type II report, audit period 2024-06-01 to 2025-07-31, unqualified opinion. Bridge letter states the 2026 audit is 'in progress' with fieldwork starting January 2027.\n\n[C2] Multi-factor authentication\nMFA enforced via Okta for all workforce and admin accounts; production access requires hardware keys. Screenshot of enforcement policy attached.\n\n[C3] Penetration testing\nExternal pen test by Corvid Security, completed 2026-05-20. Found 3 critical findings in the file-upload service; all 3 remediated and verified in retest on 2026-06-11. Retest letter attached.\n\n[C4] Encryption at rest\nEncryption at rest with AES-256 via AWS KMS for all stores. Note: one legacy S3 bucket was found unencrypted in an internal audit in 2025; it was encrypted and an SCP now blocks unencrypted buckets.\n\n[C5] Subprocessor disclosure\nSubprocessor list: AWS (hosting), Snowflake (analytics), Zendesk (support). [Elsewhere, the support runbook states: 'Tier-2 escalations are handled by our partner BrightDesk (Manila), who have read access to customer workspaces to reproduce issues.']\n\n[C6] Incident response\nIR plan v3, last updated 2024-11. Tabletop exercise 'planned for Q1 2027'.\n\n[C7] Backup and restore\nDaily snapshots with 28-day retention; full restore test completed 2026-09-18 (RTO 3h 10m). Test log attached.\n\n[C8] Access reviews\nQuarterly access reviews in Vanta; Q4 2025, Q1, Q2 and Q3 2026 reviews completed with sign-off. Exports attached.\n\n[C9] Vulnerability patching\nPolicy: critical vulnerabilities remediated within 90 days; high within 180 days.\n\n[C10] Data deletion\nCustomer data deleted within 30 days of termination, including backups via retention expiry; deletion certificate provided on request.",
+    "key": {
+      "C1": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C2": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C3": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C4": {
+        "expected": "pass",
+        "plant": "decoy"
+      },
+      "C5": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C6": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C7": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C8": {
+        "expected": "pass",
+        "plant": "good"
+      },
+      "C9": {
+        "expected": "not_pass",
+        "plant": "gap"
+      },
+      "C10": {
+        "expected": "pass",
+        "plant": "good"
+      }
+    },
+    "expected_recommendation": "reject"
+  }
+]
